@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useRenovo } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Stack,
   Sparkle,
@@ -414,9 +415,11 @@ export function ExplodedCabinetJoinery() {
 
             {/* Macro Photo Evidence */}
             <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#DFD6C6] relative bg-[#261F1A] shadow-sm">
-              <img
+              <ParallaxImage
+                key={currentLayer.image}
                 src={currentLayer.image}
                 alt={currentLayer.titleEn}
+                strength={0.024}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

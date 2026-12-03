@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useRenovo } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Scales,
   Clock,
@@ -370,9 +371,11 @@ export function CabinetDecisionMatrix() {
             <div className="lg:col-span-7 rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] shadow-lg flex flex-col">
               {/* Photo Viewport */}
               <div className="relative aspect-[16/10] w-full bg-[#261F1A] overflow-hidden">
-                <img
+                <ParallaxImage
+                  key={currentPath.photo}
                   src={currentPath.photo}
                   alt={currentPath.title[locale]}
+                  strength={0.026}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

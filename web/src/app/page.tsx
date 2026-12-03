@@ -8,6 +8,7 @@ import { COMPANY_INFO, BEFORE_AFTER_PAIRS } from "@/lib/company-data/portfolio";
 import { motionTokens } from "@/lib/motionTokens";
 import { AtelierVideoReelsShowcase } from "@/components/architectural/AtelierVideoReelsShowcase";
 import { MolecularCoatingMotionGraphic } from "@/components/architectural/MolecularCoatingMotionGraphic";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Sparkle,
   ArrowRight,
@@ -412,21 +413,27 @@ export default function HomePage() {
                 {/* Viewport Image */}
                 <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#261F1A] border border-[#DFD6C6]">
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                       key={heroTab}
-                      src={heroShowcase[heroTab].image}
-                      alt={heroShowcase[heroTab].titleEn}
                       initial={{ opacity: 0, scale: 1.03, filter: "blur(4px)" }}
                       animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                       exit={{ opacity: 0, filter: "blur(2px)" }}
                       transition={{ duration: 0.4, ease: motionTokens.easing.out }}
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full"
+                    >
+                      <ParallaxImage
+                        src={heroShowcase[heroTab].image}
+                        alt={heroShowcase[heroTab].titleEn}
+                        strength={0.03}
+                        loading="eager"
+                        className="w-full h-full object-cover"
+                      />
+                    </motion.div>
                   </AnimatePresence>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
 
                   {/* Caption Overlay */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 space-y-1">
+                  <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 space-y-1">
                     <div className="text-[10px] font-serif uppercase tracking-wider text-[#C59B27] font-semibold">
                       {locale === "en" ? heroShowcase[heroTab].tagEn : heroShowcase[heroTab].tagEs}
                     </div>
@@ -501,13 +508,14 @@ export default function HomePage() {
             <article className="group rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] hover:border-[#B85D3B] transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-xl">
               <div>
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#261F1A]">
-                  <img
+                  <ParallaxImage
                     src="/assets/painting-interior/interior-01.jpg"
                     alt="Interior Residential Painting by Renovo"
+                    strength={0.026}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
                     {locale === "en" ? "01 · Interior Painting" : "01 · Pintura Interior HEPA"}
                   </div>
                 </div>
@@ -539,13 +547,14 @@ export default function HomePage() {
             <article className="group rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] hover:border-[#B85D3B] transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-xl">
               <div>
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#261F1A]">
-                  <img
+                  <ParallaxImage
                     src="/assets/painting-exterior/exterior-01.jpg"
                     alt="Exterior Stucco & UV Painting by Renovo"
+                    strength={0.026}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
                     {locale === "en" ? "02 · Exterior & UV Armor" : "02 · Fachadas y Exterior UV"}
                   </div>
                 </div>
@@ -577,13 +586,14 @@ export default function HomePage() {
             <article className="group rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] hover:border-[#B85D3B] transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-xl">
               <div>
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#261F1A]">
-                  <img
+                  <ParallaxImage
                     src="/assets/blueprints-and-docs/custom-furniture-01.jpg"
                     alt="Custom Arched Built-Ins by Renovo"
+                    strength={0.026}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
                     {locale === "en" ? "03 · Custom Millwork" : "03 · Muebles de Autor"}
                   </div>
                 </div>
@@ -615,13 +625,14 @@ export default function HomePage() {
             <article className="group rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] hover:border-[#B85D3B] transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-xl">
               <div>
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#261F1A]">
-                  <img
+                  <ParallaxImage
                     src="/assets/kitchens/kitchen-02.jpg"
                     alt="Custom Kitchens by Renovo"
+                    strength={0.026}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#261F1A]/85 backdrop-blur-md text-[11px] font-serif italic text-[#C59B27] border border-white/10 shadow-xs">
                     {locale === "en" ? "04 · Kitchens & 2K" : "04 · Cocinas y Gabinetes"}
                   </div>
                 </div>
@@ -782,13 +793,15 @@ export default function HomePage() {
               {/* Right 6 Cols: Dual Photo Showcase */}
               <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
                 <div className="col-span-8 rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-lg bg-[#1A1410] relative">
-                  <img
+                  <ParallaxImage
+                    key={paintingDeepDive[paintingFocusTab].mainImage}
                     src={paintingDeepDive[paintingFocusTab].mainImage}
                     alt={paintingDeepDive[paintingFocusTab].titleEn}
+                    strength={0.028}
                     className="w-full aspect-[4/3] object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 text-[11px] font-serif text-white/95">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute bottom-3 left-3 right-3 text-[11px] font-serif text-white/95">
                     {locale === "en"
                       ? paintingDeepDive[paintingFocusTab].CaptionMainEn
                       : paintingDeepDive[paintingFocusTab].CaptionMainEs}
@@ -796,9 +809,11 @@ export default function HomePage() {
                 </div>
                 <div className="col-span-4 space-y-4">
                   <div className="rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-md bg-[#1A1410]">
-                    <img
+                    <ParallaxImage
+                      key={paintingDeepDive[paintingFocusTab].secondaryImage}
                       src={paintingDeepDive[paintingFocusTab].secondaryImage}
                       alt="Renovo Surface Detail"
+                      strength={0.024}
                       className="w-full aspect-[3/4] object-cover"
                     />
                   </div>
@@ -1095,13 +1110,14 @@ export default function HomePage() {
             {/* Visual Mosaic of Real Workshop & Residential Painting Photos */}
             <div className="lg:col-span-5 space-y-4">
               <div className="relative rounded-3xl overflow-hidden border border-[#DFD6C6] shadow-xl">
-                <img
+                <ParallaxImage
                   src="/assets/painting-interior/interior-02.jpg"
                   alt="Renovo Fine Residential Interior Painting in Phoenix"
+                  strength={0.026}
                   className="w-full aspect-[4/3] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3.5 text-[11px] font-serif text-white font-medium">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <span className="pointer-events-none absolute bottom-3 left-3.5 text-[11px] font-serif text-white font-medium">
                   {locale === "en"
                     ? "01 · HEPA Dustless Interior & Exterior Residential Painting"
                     : "01 · Pintura Residencial Interior y Exterior sin Polvo HEPA"}
@@ -1109,24 +1125,26 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-md">
-                  <img
+                  <ParallaxImage
                     src="/assets/blueprints-and-docs/custom-furniture-19.jpg"
                     alt="Illuminated White Oak Wine & Stemware Hutch by Renovo"
+                    strength={0.026}
                     className="w-full aspect-square object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-2.5 right-2.5 text-[10px] font-serif text-white leading-tight">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 text-[10px] font-serif text-white leading-tight">
                     {locale === "en" ? "02 · Bespoke Millwork & Built-Ins" : "02 · Muebles a Medida y Cavas"}
                   </span>
                 </div>
                 <div className="relative rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-md">
-                  <img
+                  <ParallaxImage
                     src="/assets/kitchens/kitchen-08.jpg"
                     alt="Renovo Kitchen in Paradise Valley"
+                    strength={0.026}
                     className="w-full aspect-square object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-2.5 right-2.5 text-[10px] font-serif text-white leading-tight">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 text-[10px] font-serif text-white leading-tight">
                     {locale === "en" ? "03 · Custom Kitchens & 2K Lacquer" : "03 · Cocinas y Lacas 2K de Cabina"}
                   </span>
                 </div>

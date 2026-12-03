@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useRenovo } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Clock,
   ShieldCheck,
@@ -317,9 +318,11 @@ export function CraftChronology() {
             {/* Visual Viewport */}
             <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-[#FCFAF7] border border-[#DFD6C6] shadow-lg relative">
               <div className="aspect-[16/11] w-full overflow-hidden bg-[#261F1A] relative">
-                <img
+                <ParallaxImage
+                  key={activeStage.image}
                   src={activeStage.image}
                   alt={activeStage.title[locale]}
+                  strength={0.026}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />

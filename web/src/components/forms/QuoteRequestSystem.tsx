@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { useRenovo } from "@/context/RenovoContext";
 import { COMPANY_INFO } from "@/lib/company-data/portfolio";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   CheckCircle,
   Phone,
@@ -790,13 +791,14 @@ export function QuoteRequestSystem() {
               >
                 {/* Visual Photography Aid */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/10">
-                  <img
+                  <ParallaxImage
                     src={item.image}
                     alt={locale === "en" ? item.titleEn : item.titleEs}
+                    strength={0.022}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                   
                   {/* Top Badges */}
                   <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between">
@@ -1052,13 +1054,14 @@ export function QuoteRequestSystem() {
                   >
                     {/* Visual Photography Header */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/10">
-                      <img
+                      <ParallaxImage
                         src={f.image}
                         alt={locale === "en" ? f.labelEn : f.labelEs}
+                        strength={0.022}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
                       {/* Sheen Badge & Check Indicator */}
                       <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between">

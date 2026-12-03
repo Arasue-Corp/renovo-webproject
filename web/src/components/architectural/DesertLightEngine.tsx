@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useRenovo } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Sun,
   SunHorizon,
@@ -359,9 +360,11 @@ export function DesertLightEngine() {
                   transition={{ duration: 0.4 }}
                   className="relative w-full h-full"
                 >
-                  <img
+                  <ParallaxImage
+                    key={currentFinish.photoUrl}
                     src={currentFinish.photoUrl}
                     alt={currentFinish.photoAlt}
+                    strength={0.026}
                     style={{ filter: currentLightPreset.filterStyle }}
                     className="w-full h-full object-cover transition-all duration-700"
                   />

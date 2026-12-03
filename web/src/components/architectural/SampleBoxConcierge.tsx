@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useRenovo } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Package,
   CheckCircle,
@@ -240,12 +241,13 @@ export function SampleBoxConcierge() {
                     >
                       <div className="space-y-2.5">
                         <div className="aspect-[4/3] rounded-xl overflow-hidden relative border border-[#DFD6C6] bg-[#261F1A]">
-                          <img
+                          <ParallaxImage
                             src={wood.image}
                             alt={wood.nameEn}
+                            strength={0.022}
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute top-2 right-2">
+                          <div className="pointer-events-none absolute top-2 right-2">
                             {isSelected ? (
                               <div className="w-6 h-6 rounded-full bg-[#B85D3B] text-[#FCFAF7] flex items-center justify-center shadow-md">
                                 <Check size={14} weight="bold" />
@@ -307,12 +309,13 @@ export function SampleBoxConcierge() {
                     >
                       <div className="space-y-2.5">
                         <div className="aspect-[4/3] rounded-xl overflow-hidden relative border border-[#E7E0D5] bg-[#1F1A16]">
-                          <img
+                          <ParallaxImage
                             src={wood.image}
                             alt={wood.nameEn}
+                            strength={0.022}
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute top-2 right-2">
+                          <div className="pointer-events-none absolute top-2 right-2">
                             {isSelected ? (
                               <div className="w-6 h-6 rounded-full bg-[var(--gold)] text-[#1F1A16] flex items-center justify-center shadow-md">
                                 <Check size={14} weight="bold" />

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useRenovo } from "@/context/RenovoContext";
 import { CraftChronology } from "@/components/architectural/CraftChronology";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { COMPANY_INFO } from "@/lib/company-data/portfolio";
 import {
   Sparkle,
@@ -175,12 +176,14 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#DFD6C6] bg-[#1A1410] shadow-2xl group">
                 <div className="aspect-[4/3] w-full overflow-hidden">
-                  <img
+                  <ParallaxImage
                     src="/assets/kitchens/kitchen-08.jpg"
                     alt="Master Craftsman Raul Burgos at Renovo Workshop"
+                    strength={0.028}
+                    loading="eager"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 </div>
 
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
@@ -254,24 +257,27 @@ export default function AboutPage() {
             {/* Visual Mosaic */}
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-3xl overflow-hidden border border-[#DFD6C6] shadow-xl">
-                <img
+                <ParallaxImage
                   src="/assets/kitchens/kitchen-03.jpg"
                   alt="Renovo Kitchen in Paradise Valley"
+                  strength={0.026}
                   className="w-full aspect-[4/3] object-cover"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-sm">
-                  <img
+                  <ParallaxImage
                     src="/assets/blueprints-and-docs/custom-furniture-19.jpg"
                     alt="Illuminated White Oak Wine & Stemware Hutch by Renovo"
+                    strength={0.026}
                     className="w-full aspect-square object-cover"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-[#DFD6C6] shadow-sm">
-                  <img
+                  <ParallaxImage
                     src="/assets/painting-interior/interior-02.jpg"
                     alt="Interior Paint Detail"
+                    strength={0.026}
                     className="w-full aspect-square object-cover"
                   />
                 </div>

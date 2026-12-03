@@ -11,6 +11,7 @@ import {
   CUSTOM_FURNITURE_VIDEO,
 } from "@/lib/company-data/portfolio";
 import { PlayCircle, Images } from "@phosphor-icons/react";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 
 type PortfolioCategory = "kitchens" | "custom" | "interior" | "exterior";
 
@@ -109,12 +110,14 @@ export function RealPortfolioShowcase({
       {/* Main Viewer + Thumbnails */}
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 aspect-[16/11] rounded-2xl border border-[#DFD6C6] bg-[#261F1A] overflow-hidden relative shadow-inner">
-          <img
+          <ParallaxImage
+            key={currentImg}
             src={currentImg}
             alt={`Renovo ${category} project ${selectedIdx + 1}`}
+            strength={0.026}
             className="h-full w-full object-contain"
           />
-          <div className="absolute bottom-3 left-3 bg-[#261F1A]/90 border border-white/20 px-3 py-1 font-mono text-[11px] text-[#FCFAF7] tabular-nums rounded-md backdrop-blur-xs">
+          <div className="pointer-events-none absolute bottom-3 left-3 bg-[#261F1A]/90 border border-white/20 px-3 py-1 font-mono text-[11px] text-[#FCFAF7] tabular-nums rounded-md backdrop-blur-xs">
             PLATE {String(selectedIdx + 1).padStart(2, "0")} /{" "}
             {String(activeImages.length).padStart(2, "0")} // {category.toUpperCase()}
           </div>

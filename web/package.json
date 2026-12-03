@@ -13,6 +13,7 @@
     "@phosphor-icons/react": "^2.1.7",
     "clsx": "^2.1.1",
     "gsap": "^3.12.7",
+    "img-auto-parallax": "^0.3.2",
     "motion": "^12.4.7",
     "next": "^15.2.0",
     "next-sanity": "^9.8.0",

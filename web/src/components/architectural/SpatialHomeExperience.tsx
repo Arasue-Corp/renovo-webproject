@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useScroll } from "motion/react";
 import { useRenovo, SampleItem } from "@/context/RenovoContext";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import {
   Sun,
   SunHorizon,
@@ -877,9 +878,11 @@ export function SpatialHomeExperience() {
                   className="absolute inset-0 h-full w-full"
                 >
                   {/* Base Photography */}
-                  <img
+                  <ParallaxImage
+                    key={activeRoom.baseImage}
                     src={activeRoom.baseImage}
                     alt={activeRoom.title[locale]}
+                    strength={0.026}
                     className="h-full w-full object-cover transition-all duration-700"
                     style={{
                       filter: currentLighting.filterStyle.filter,

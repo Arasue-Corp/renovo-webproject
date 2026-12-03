@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRenovo } from "@/context/RenovoContext";
 import { FEATURED_CUSTOM_FURNITURE, ALL_CUSTOM_FURNITURE_IMAGES } from "@/lib/company-data/portfolio";
 import { Camera, PushPin, Check } from "@phosphor-icons/react";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 
 export function BlueprintAnatomyExplorer() {
   const { locale, t, addSample, isInTray } = useRenovo();
@@ -73,9 +74,11 @@ export function BlueprintAnatomyExplorer() {
             <>
               {/* Interactive Viewport */}
               <div className="relative my-5 aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#DFD6C6] bg-[#EAE2D5]">
-                <img
+                <ParallaxImage
+                  key={activeProject.image}
                   src={activeProject.image}
                   alt={activeProject.title[locale]}
+                  strength={0.018}
                   className="h-full w-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15" />

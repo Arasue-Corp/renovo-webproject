@@ -10,6 +10,7 @@ import { CasaSpatialHud } from "@/components/architectural/CasaSpatialHud";
 import { FloatingQuoteButton } from "@/components/layout/FloatingQuoteButton";
 import { RenovoChatbot } from "@/components/chat/RenovoChatbot";
 import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
+import { ParallaxProvider } from "@/components/ui/ParallaxProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -96,6 +97,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
         />
         <RenovoProvider>
+          <ParallaxProvider />
           <CasaAtmosphereCanvas />
           <Header />
           <main id="main-content" className="flex-1 relative z-10">{children}</main>

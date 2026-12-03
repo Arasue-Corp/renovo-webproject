@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRenovo } from "@/context/RenovoContext";
 import { BEFORE_AFTER_PAIRS, PROJECT_01_DOCUMENTARY } from "@/lib/company-data/portfolio";
 import { ArrowsLeftRight, PushPin, Check, Images, Clock } from "@phosphor-icons/react";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 
 export function BeforeAfterLab() {
   const { locale, t, addSample, isInTray } = useRenovo();
@@ -237,9 +238,11 @@ export function BeforeAfterLab() {
 
         {/* Featured Big Viewport */}
         <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#DFD6C6] bg-[#EAE2D5]">
-          <img
+          <ParallaxImage
+            key={activeDocImg}
             src={activeDocImg}
             alt="Renovo Project Documentary Photo"
+            strength={0.026}
             className="w-full h-full object-cover transition-opacity duration-300"
           />
         </div>

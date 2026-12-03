@@ -6,6 +6,7 @@ import { useRenovo } from "@/context/RenovoContext";
 import { PaintSimulatorLab } from "@/components/workbench/PaintSimulatorLab";
 import { RealPortfolioShowcase } from "@/components/workbench/RealPortfolioShowcase";
 import { AtelierVideoReelsShowcase } from "@/components/architectural/AtelierVideoReelsShowcase";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { COMPANY_INFO } from "@/lib/company-data/portfolio";
 import {
   Sparkle,
@@ -127,12 +128,14 @@ export default function ResidentialPaintingPage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#DFD6C6] bg-[#1A1410] shadow-2xl group">
                 <div className="aspect-[4/3] w-full overflow-hidden">
-                  <img
+                  <ParallaxImage
                     src="/assets/painting-interior/interior-01.jpg"
                     alt="Renovo Architectural Painting Showcase"
+                    strength={0.028}
+                    loading="eager"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 </div>
 
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
